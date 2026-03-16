@@ -1,0 +1,325 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gh-bg:var(--color-background-primary);--gh-surface:var(--color-background-secondary);--gh-border:var(--color-border-tertiary);--gh-text:var(--color-text-primary);--gh-muted:var(--color-text-secondary);--gh-hint:var(--color-text-tertiary);--gh-green:#2da44e;--gh-blue:#388bfd;--gh-purple:#8b5cf6;--mono:'JetBrains Mono',var(--font-mono);--sans:'Outfit',var(--font-sans)}
+body{font-family:var(--sans);color:var(--gh-text);line-height:1.5}
+a{color:var(--gh-blue);text-decoration:none}a:hover{text-decoration:underline}
+
+.profile-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.avatar-ring{width:260px;height:260px;border-radius:50%;border:3px solid var(--gh-green);padding:4px;display:flex;align-items:center;justify-content:center}
+.avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0f4c75 0%,#1b6ca8 50%,#3282b8 100%);display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:700;color:#fff;font-family:var(--sans);letter-spacing:-2px}
+.name-block h1{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.name-block .handle{font-size:18px;font-weight:300;color:var(--gh-muted)}
+.bio{font-size:14px;color:var(--gh-muted);line-height:1.6}
+.meta-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--gh-muted)}
+.meta-list li{display:flex;align-items:center;gap:8px}
+.meta-list svg{width:16px;height:16px;flex-shrink:0;stroke:var(--gh-hint);fill:none;stroke-width:1.5}
+.stats-row{display:flex;gap:12px;flex-wrap:wrap}
+.stat{font-size:13px;color:var(--gh-muted)}.stat strong{color:var(--gh-text);font-weight:600}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;border:0.5px solid var(--gh-border);color:var(--gh-muted);background:var(--gh-surface)}
+.badge.pro{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.badge.gold{background:#FAEEDA;color:#854F0B;border-color:#EF9F27}
+
+.main{display:flex;flex-direction:column;gap:20px}
+.readme-card{border:0.5px solid var(--gh-border);border-radius:var(--border-radius-lg);overflow:hidden}
+.readme-header{background:var(--gh-surface);padding:10px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid var(--gh-border)}
+.readme-body{padding:20px 24px;font-size:14px;line-height:1.7}
+.readme-body h2{font-size:15px;font-weight:600;margin:20px 0 8px;padding-bottom:6px;border-bottom:0.5px solid var(--gh-border)}
+.readme-body h2:first-child{margin-top:0}
+.readme-body p{margin:6px 0;color:var(--gh-muted)}
+.readme-body ul{list-style:none;padding:0;margin:8px 0}
+.readme-body li{position:relative;padding-left:18px;margin:5px 0;color:var(--gh-muted);font-size:13px}
+.readme-body li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gh-green)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.skill-tag{font-size:11px;font-family:var(--mono);padding:3px 10px;border-radius:6px;background:var(--gh-surface);color:var(--gh-muted);border:0.5px solid var(--gh-border)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpi{background:var(--gh-surface);border-radius:8px;padding:10px 12px;text-align:center}
+.kpi .num{font-size:20px;font-weight:700;color:var(--gh-green);font-family:var(--mono)}
+.kpi .lbl{font-size:10px;color:var(--gh-hint);margin-top:2px;line-height:1.3}
+.domain-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.domain-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;border:0.5px solid var(--gh-border);color:var(--gh-hint)}
+
+.section-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.section-title svg{width:16px;height:16px;stroke:var(--gh-hint);fill:none;stroke-width:1.5}
+
+.repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.repo-card{border:0.5px solid var(--gh-border);border-radius:var(--border-radius-lg);padding:16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+.repo-card:hover{border-color:var(--color-border-secondary)}
+.repo-name{font-size:14px;font-weight:600;color:var(--gh-blue);font-family:var(--mono)}
+.repo-desc{font-size:12px;color:var(--gh-muted);flex:1;line-height:1.5}
+.repo-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--gh-hint)}
+.repo-meta .lang{display:flex;align-items:center;gap:4px}
+.lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.repo-meta .stars,.repo-meta .forks{display:flex;align-items:center;gap:3px}
+.repo-meta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+.repo-badge{font-size:9px;font-weight:600;padding:2px 7px;border-radius:8px;display:inline-block;margin-left:6px}
+.rb-ai{background:#EEEDFE;color:#534AB7}
+.rb-cloud{background:#E6F1FB;color:#185FA5}
+.rb-ops{background:#EAF3DE;color:#3B6D11}
+
+.contrib-graph{border:0.5px solid var(--gh-border);border-radius:var(--border-radius-lg);padding:16px;overflow-x:auto}
+.contrib-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.contrib-header span{font-size:13px;color:var(--gh-muted)}
+.contrib-header strong{color:var(--gh-text)}
+.graph-grid{display:flex;gap:3px}
+.graph-col{display:flex;flex-direction:column;gap:3px}
+.graph-cell{width:11px;height:11px;border-radius:2px;background:var(--gh-surface);border:0.5px solid var(--gh-border)}
+.graph-cell.l1{background:#0e4429;border-color:#0e4429}
+.graph-cell.l2{background:#006d32;border-color:#006d32}
+.graph-cell.l3{background:#26a641;border-color:#26a641}
+.graph-cell.l4{background:#39d353;border-color:#39d353}
+.legend{display:flex;align-items:center;gap:4px;margin-top:10px;justify-content:flex-end;font-size:11px;color:var(--gh-hint)}
+.legend .graph-cell{width:10px;height:10px}
+
+.client-strip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.client-pill{font-size:10px;padding:3px 9px;border-radius:10px;background:var(--gh-surface);color:var(--gh-hint);border:0.5px solid var(--gh-border);font-weight:500}
+</style>
+
+<div class="profile-layout">
+  <div class="sidebar">
+    <div class="avatar-ring"><div class="avatar">MS</div></div>
+    <div class="name-block">
+      <h1>Mohit Singh</h1>
+      <span class="handle">@mohitsingh-tpm</span>
+    </div>
+    <p class="bio">Sr. Technical Program Manager | 10+ yrs scaling enterprise programs across cloud-native (AWS/Azure), AI/ML platforms, and distributed systems. Shipping multi-domain products for 2M+ end users across US, UK, APAC, Korea & UAE.</p>
+    <ul class="meta-list">
+      <li><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Sr. Technical Program Manager</li>
+      <li><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>InterGlobe (AIonOS)</li>
+      <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>India</li>
+      <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+91-8574043044</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:Mohitsinghdharam@gmail.com">Mohitsinghdharam@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg><a href="#">linkedin.com/in/mohit-singh</a></li>
+    </ul>
+    <div class="stats-row">
+      <span class="stat"><strong>420</strong> followers</span>
+      <span class="stat"><strong>156</strong> following</span>
+      <span class="stat"><strong>38</strong> repos</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge pro">PRO</span>
+      <span class="badge gold">PMP</span>
+      <span class="badge">SAFe 6.0</span>
+      <span class="badge">CSM</span>
+      <span class="badge">AWS DevOps</span>
+      <span class="badge">Databricks</span>
+      <span class="badge">ITIL</span>
+    </div>
+
+    <div style="margin-top:4px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--gh-hint)">DOMAIN COVERAGE</div>
+      <div class="domain-tags">
+        <span class="domain-tag">Aviation & Cargo</span>
+        <span class="domain-tag">Automotive</span>
+        <span class="domain-tag">Banking & Finance</span>
+        <span class="domain-tag">Healthcare</span>
+        <span class="domain-tag">Telecom</span>
+        <span class="domain-tag">Retail & FMCG</span>
+        <span class="domain-tag">Travel & Hospitality</span>
+        <span class="domain-tag">EdTech</span>
+        <span class="domain-tag">Manufacturing</span>
+      </div>
+    </div>
+    <div style="margin-top:2px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--gh-hint)">GLOBAL CLIENTS</div>
+      <div class="client-strip">
+        <span class="client-pill">CVS Health</span>
+        <span class="client-pill">Telefonica</span>
+        <span class="client-pill">Hyundai</span>
+        <span class="client-pill">Nestle</span>
+        <span class="client-pill">HP</span>
+        <span class="client-pill">Nissan</span>
+        <span class="client-pill">IndiGo</span>
+        <span class="client-pill">Pepsi</span>
+        <span class="client-pill">Sunlife</span>
+        <span class="client-pill">BT Source</span>
+        <span class="client-pill">Fortis</span>
+        <span class="client-pill">Birla</span>
+        <span class="client-pill">UNUM</span>
+        <span class="client-pill">Jeep</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="readme-card">
+      <div class="readme-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gh-hint)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+        README.md
+      </div>
+      <div class="readme-body">
+        <h2>Hey, I'm Mohit Singh</h2>
+        <p>Sr. Technical Program Manager with 10+ years shipping enterprise-scale software across cloud-native architectures, AI/ML platforms, and distributed systems. I turn ambiguity into shipped outcomes across 8+ industry verticals — from airline cargo pricing to healthcare platforms to automotive digital transformation.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="num">92%</div><div class="lbl">On-time milestone delivery</div></div>
+          <div class="kpi"><div class="num">$10M+</div><div class="lbl">Portfolio budgets managed</div></div>
+          <div class="kpi"><div class="num">150+</div><div class="lbl">FTE cross-functional teams</div></div>
+          <div class="kpi"><div class="num">35%</div><div class="lbl">Cycle time reduction</div></div>
+          <div class="kpi"><div class="num">2M+</div><div class="lbl">End users supported</div></div>
+          <div class="kpi"><div class="num">99.95%</div><div class="lbl">System uptime achieved</div></div>
+        </div>
+
+        <h2>What I ship</h2>
+        <ul>
+          <li>Multi-year technical roadmaps covering 12+ releases across distributed engineering teams (US, UK, APAC, Korea, UAE)</li>
+          <li>AI-enabled delivery automation — LLMOps, agentic workflows, RAG-based knowledge retrieval, incident summarization</li>
+          <li>Cloud-native platform migrations and microservice re-architecture (AWS/Azure) with 22% infra cost savings</li>
+          <li>Release governance for multi-million-dollar digital transformation portfolios with KPI-driven sprint control</li>
+          <li>Cross-org synchronization frameworks reducing executive escalations by 27% and accelerating feature delivery by 22%</li>
+          <li>Security & compliance embedding — GDPR/PCI DSS controls, secure SDLC, automated compliance in CI/CD</li>
+        </ul>
+
+        <h2>Core toolkit</h2>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Databricks</span>
+          <span class="skill-tag">Snowflake</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">MS Project</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SAFe / Agile</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">GitLab</span>
+          <span class="skill-tag">ITIL / ITSM</span>
+          <span class="skill-tag">Salesforce CRM</span>
+          <span class="skill-tag">SAP ERP</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Spark</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Microservices</span>
+        </div>
+
+        <h2>Currently pursuing</h2>
+        <p>Doctor of Business Administration at Golden Gate University. Exploring AI-native product surfaces, agentic UX patterns, and how LLMs reshape enterprise delivery workflows.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:12px">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        Pinned repositories — multi-domain project showcase
+      </div>
+      <div class="repo-grid">
+
+        <div class="repo-card">
+          <div><span class="repo-name">ai-contract-intelligence</span><span class="repo-badge rb-ai">AI/ML</span></div>
+          <div class="repo-desc">Enterprise procurement automation — event-driven distributed system for contract amendment extraction & governance. AI-powered OCR + embeddings + microservice orchestration. Reduced manual processing by 40%.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>487</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>72</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div><span class="repo-name">cargo-pricing-engine</span><span class="repo-badge rb-cloud">Cloud+ML</span></div>
+          <div class="repo-desc">AI-driven airline cargo pricing optimization — distributed pricing engine with dynamic recalibration across seasonal capacity cycles. 98% prediction accuracy, measurable revenue uplift.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>356</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>54</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div><span class="repo-name">customer-intelligence-hub</span><span class="repo-badge rb-cloud">Cloud</span></div>
+          <div class="repo-desc">Cloud-native data platform — distributed data model aligned to TM Forum ODA. CI/CD gating reduced change failure rate by 20-30%. Scalable next-best-action APIs for real-time decisioning.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>TypeScript</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>298</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>41</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div><span class="repo-name">omnichannel-auto-platform</span><span class="repo-badge rb-ops">DevOps</span></div>
+          <div class="repo-desc">Automotive digital transformation (AWS, AEM, Mobile) — release cadence from quarterly to monthly. 40% deployment cycle time reduction. Drove 20% increase in vehicle bookings, app rating 3.9 → 4.8.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>TypeScript</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>412</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>63</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div><span class="repo-name">edtech-learning-platform</span><span class="repo-badge rb-cloud">Cloud</span></div>
+          <div class="repo-desc">Multilingual AWS-hosted learning platform — 1M+ users across Asia. Delivered 8% ahead of schedule (SPI 1.08). Secured executive funding for MarTech expansion via data-driven personalization insights.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>React</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>234</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>38</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div><span class="repo-name">servicenow-rpa-accelerator</span><span class="repo-badge rb-ops">DevOps</span></div>
+          <div class="repo-desc">Enterprise automation & service modernization — ServiceNow + UiPath. 30% process cycle time reduction. Release predictability improved from 70% to 90%+ via structured KPI governance.</div>
+          <div class="repo-meta">
+            <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+            <span class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>178</span>
+            <span class="forks"><svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M6 21a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>29</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="repo-card" style="background:var(--gh-surface)">
+        <div style="font-size:12px;font-weight:600;color:var(--gh-hint);margin-bottom:6px">CAREER JOURNEY</div>
+        <div style="font-size:12px;color:var(--gh-muted);display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">Sr. TPM — InterGlobe (AIonOS)</span><span style="color:var(--gh-hint)">2025</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">Delivery/Program Mgr — HTC Global</span><span style="color:var(--gh-hint)">2022–25</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">PM/Scrum Master — Publicis Groupe</span><span style="color:var(--gh-hint)">2020–22</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">SM/PO — HCL Tech</span><span style="color:var(--gh-hint)">2018–19</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">SM/Data — Justdial (Reliance)</span><span style="color:var(--gh-hint)">2017–18</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="font-weight:500;color:var(--gh-text)">Data Eng — Honpro Signatory</span><span style="color:var(--gh-hint)">2014–17</span></div>
+        </div>
+      </div>
+      <div class="repo-card" style="background:var(--gh-surface)">
+        <div style="font-size:12px;font-weight:600;color:var(--gh-hint);margin-bottom:6px">EDUCATION</div>
+        <div style="font-size:12px;color:var(--gh-muted);display:flex;flex-direction:column;gap:6px">
+          <div><span style="font-weight:500;color:var(--gh-text)">DBA — Golden Gate University</span><div style="color:var(--gh-hint)">2023 – Present</div></div>
+          <div><span style="font-weight:500;color:var(--gh-text)">PGP AWS & DevOps — Purdue University</span><div style="color:var(--gh-hint)">2022 – 2023</div></div>
+          <div><span style="font-weight:500;color:var(--gh-text)">B.Tech CS — BBDNITM</span><div style="color:var(--gh-hint)">2012 – 2016</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:12px">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        1,847 contributions in the last year
+      </div>
+      <div class="contrib-graph" id="contrib"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const container=document.getElementById('contrib');
+const header=document.createElement('div');header.className='contrib-header';
+header.innerHTML='<span>Contribution activity — <strong>2025–2026</strong></span>';
+container.appendChild(header);
+const grid=document.createElement('div');grid.className='graph-grid';
+const levels=['','l1','l2','l3','l4'];
+const weights=[0.30,0.25,0.22,0.14,0.09];
+for(let w=0;w<52;w++){const col=document.createElement('div');col.className='graph-col';
+for(let d=0;d<7;d++){const cell=document.createElement('div');cell.className='graph-cell';
+let r=Math.random(),cum=0;for(let i=0;i<weights.length;i++){cum+=weights[i];
+if(r<cum){if(levels[i])cell.classList.add(levels[i]);break;}}col.appendChild(cell);}
+grid.appendChild(col);}container.appendChild(grid);
+const legend=document.createElement('div');legend.className='legend';
+legend.innerHTML='Less <div class="graph-cell"></div><div class="graph-cell l1"></div><div class="graph-cell l2"></div><div class="graph-cell l3"></div><div class="graph-cell l4"></div> More';
+container.appendChild(legend);
+</script>
